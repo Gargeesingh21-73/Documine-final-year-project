@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ask Documents</h2>
+<form class="panel d-flex gap-2" method="post">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <input class="form-control" name="question" value="{{ question }}" maxlength="500" placeholder="What would you like to know?" required>
+  <button class="btn btn-primary">Ask</button>
+</form>
+{% if answer %}
+<div class="panel answer mt-3"><h5>AI answer</h5><p class="pre">{{ answer }}</p></div>
+{% if sources %}<h5 class="mt-4">Sources</h5>{% endif %}
+{% for s in sources %}
+<div class="panel mt-2"><span class="badge text-bg-primary">[{{ loop.index }}] {{ s.filename }} · page {{ s.page }}</span>
+<small class="ms-2">similarity {{ s.score }}</small><blockquote>{{ s.text }}</blockquote></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

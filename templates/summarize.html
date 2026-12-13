@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Summarize</h2>
+<form class="panel d-flex gap-2" method="post">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <select class="form-select" name="document" required><option value="">Choose a document</option>
+  {% for d in documents %}<option value="{{ d.id }}">{{ d.filename }}</option>{% endfor %}</select>
+  <button class="btn btn-primary">Summarize</button>
+</form>
+{% if result %}<div class="panel answer mt-3 pre">{{ result }}</div>{% endif %}
+{% endblock %}

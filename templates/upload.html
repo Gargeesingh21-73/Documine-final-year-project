@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upload Documents</h2>
+<form class="panel drop" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <input class="form-control mb-3" type="file" name="files" accept=".pdf" multiple required>
+  <button class="btn btn-primary">Upload</button>
+  <p class="mt-2 mb-0"><small>Text-based PDFs, up to 10 MB each and 30 MB together.</small></p>
+</form>
+<div class="panel mt-3"><h5>Your documents</h5>
+  {% for d in documents %}<p class="mb-1">📄 {{ d.filename }} <small>· {{ d.pages }} pages</small></p>
+  {% else %}<p>Nothing uploaded yet.</p>{% endfor %}
+</div>
+{% endblock %}

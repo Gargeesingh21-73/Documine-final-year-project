@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Compare Documents</h2>
+<form class="panel row g-2" method="post">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  {% for field in ['first', 'second'] %}
+  <div class="col-md-5"><select class="form-select" name="{{ field }}" required><option value="">{{ field|capitalize }} document</option>
+  {% for d in documents %}<option value="{{ d.id }}">{{ d.filename }}</option>{% endfor %}</select></div>
+  {% endfor %}
+  <div class="col-md-2"><button class="btn btn-primary w-100">Compare</button></div>
+</form>
+{% if result %}<div class="panel answer mt-3 pre">{{ result }}</div>{% endif %}
+{% endblock %}

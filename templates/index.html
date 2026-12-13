@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero"><h1>Your Documents, Now Intelligent.</h1>
+<p>Ask, summarize and compare your PDFs, with page references.</p>
+<a class="btn btn-light" href="/upload">Upload a document</a></section>
+<div class="row g-3 my-1">
+  <div class="col-md-6"><div class="panel"><small>Documents uploaded</small><h2>{{ documents|length }}</h2></div></div>
+  <div class="col-md-6"><div class="panel"><small>Questions asked</small><h2>{{ questions }}</h2></div></div>
+  {% for url, title, text in [('/ask','Ask','Get answers with sources'),('/summarize','Summarize','Key points in seconds'),('/compare','Compare','Spot the differences')] %}
+  <div class="col-md-4"><a class="panel link" href="{{ url }}"><h5>{{ title }} →</h5><small>{{ text }}</small></a></div>
+  {% endfor %}
+</div>
+<div class="panel mt-3"><h5>Recent documents</h5>
+  {% for d in documents[:5] %}<p class="mb-1">📄 {{ d.filename }} <small>· {{ d.pages }} pages · {{ d.uploaded_at }}</small></p>
+  {% else %}<p>No documents yet.</p>{% endfor %}
+</div>
+{% endblock %}
