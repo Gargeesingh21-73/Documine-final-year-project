@@ -6,6 +6,7 @@ Finding one fact in long PDFs is slow, and general chatbots answer without showi
 
 ## Features
 Multi-PDF upload with validation, question answering with sources, summaries, two-document comparison, saved chat history.
+Link - https://documine.onrender.com
 
 ## Stack
 HTML, CSS, Bootstrap · Flask · SQLite · PyMuPDF · scikit-learn · Google Gen AI SDK · Pytest · Render
